@@ -13,5 +13,19 @@ jobs:
       with:
         python-version: 3.x
     - uses: pre-commit/action@v3.0.0
+    # If a hook (e.g., black) reformats files, commit the changes and re‑run pre‑commit so it exits cleanly
+    - name: Auto‑commit formatting changes
+      if: always()
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        if ! git diff --quiet; then
+          git add -u
+          git commit -m "chore: apply auto‑formatting"
+        fi
+    - uses: pre-commit/action@v3.0.0
+      with:
+        # re‑run after any auto‑commit to ensure all hooks pass
+        extra_args: --all-files
     - uses: pre-commit-ci/lite-action@v1.0.1
       if: always()

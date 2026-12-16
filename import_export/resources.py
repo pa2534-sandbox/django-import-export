@@ -338,7 +338,7 @@ class Resource(metaclass=DeclarativeMetaclass):
         # alter self.fields, we create self.fields here by copying cls.fields.
         # Instances should always modify self.fields; they should not modify
         # cls.fields.
-        self.fields = deepcopy(self.fields)
+        self.fields = deepcopy(self.fields)  # noqa: E501
 
         # lists to hold model instances in memory when bulk operations are enabled
         self.create_instances = list()

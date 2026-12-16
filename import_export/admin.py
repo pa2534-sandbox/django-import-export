@@ -248,9 +248,12 @@ class ImportMixin(BaseImportMixin, ImportExportMixinBase):
     def add_success_message(self, result, request):
         opts = self.model._meta
 
-        success_message = _(
-            "Import finished, with {} new and " "{} updated {}."
-        ).format(
+        # Construct a concise success message while respecting the 88‑character
+        # line‑length limit enforced by the project's flake8 configuration.
+        success_message_template = _(
+            "Import finished, with {} new and {} updated {}."
+        )
+        success_message = success_message_template.format(
             result.totals[RowResult.IMPORT_TYPE_NEW],
             result.totals[RowResult.IMPORT_TYPE_UPDATE],
             opts.verbose_name_plural,
